@@ -1,0 +1,160 @@
+/* Base Styles */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+.container {
+  padding: 2rem;
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 1000px;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+  background-color: #ffffff;
+  color: #222;
+}
+body.light-mode .container {
+  background-color: #f9f9f9;
+}
+body.light-mode .card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+}
+body.light-mode nav a.active {
+  background-color: blue;
+  color: #fff;
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  background-color: #121212;
+  color: #eaeaea;
+}
+body.dark-mode .container {
+  background-color: #1e1e1e;
+}
+body.dark-mode .card {
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+}
+body.dark-mode nav a.active {
+  background-color: blue;
+  color: #fff;
+}
+
+/* ===== HEADER SECTION ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.left-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.left-header h1 {
+  margin: 0;
+}
+
+.left-header input {
+  width: 250px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* ===== RIGHT HEADER (NAV + THEME TOGGLE) ===== */
+.right-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+
+/* Navigation Links */
+.right-header nav {
+  display: flex;
+  gap: 1rem;
+}
+.right-header nav a {
+  text-decoration: none;
+  color: blue;
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+.right-header nav a:hover {
+  background-color: rgba(0, 0, 255, 0.1);
+}
+.right-header nav a.active {
+  background-color: blue;
+  color: white;
+}
+
+/* ===== THEME TOGGLE BUTTONS ===== */
+.right-header .theme-toggle button {
+  margin-left: 0.3rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Light Mode Buttons */
+body.light-mode .theme-toggle button {
+  background: linear-gradient(145deg, #ffffff, #e6e6e6);
+  color: #222;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1),
+              -2px -2px 5px rgba(255,255,255,0.6);
+}
+
+body.light-mode .theme-toggle button:hover {
+  background: linear-gradient(145deg, #f1f1f1, #dcdcdc);
+  transform: translateY(-2px);
+}
+
+/* Dark Mode Buttons */
+body.dark-mode .theme-toggle button {
+  background: linear-gradient(145deg, #1f1f1f, #2b2b2b);
+  color: #f1f1f1;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.7),
+              -2px -2px 5px rgba(255,255,255,0.1);
+}
+
+body.dark-mode .theme-toggle button:hover {
+  background: linear-gradient(145deg, #272727, #333);
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 7px rgba(0,0,0,0.8),
+              -3px -3px 7px rgba(255,255,255,0.08);
+}
+
+/* ===== GALLERY SECTION ===== */
+.gallery {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.gallery .card {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.gallery .card img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}

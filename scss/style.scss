@@ -1,0 +1,191 @@
+// ======================
+// Theme Variables
+// ======================
+:root {
+  --accent-color: #0056ff;
+  --btn-bg: #f8f9fa;
+  --btn-text: #333;
+  --btn-hover-bg: #e6e6e6;
+  --border-color: #ccc;
+}
+
+body.dark-mode {
+  --btn-bg: #2c2c2c;
+  --btn-text: #f1f1f1;
+  --btn-hover-bg: #3a3a3a;
+  --border-color: #444;
+}
+
+.light-mode {
+  --bg-color: #131517;
+  --text-color: #212529;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --button-bg: #007bff;
+  --button-active-bg: #0056b3;
+  --backdrop-blur: blur(10px);
+}
+
+// ======================
+// Global Styles
+// ======================
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// ======================
+// Navbar (Fixed & Semi-transparent)
+// ======================
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--card-bg);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+  
+.nav-links {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    &.active {
+      background-color: var(--button-bg);
+      color: #fff;
+    }
+  }
+}
+
+.theme-toggle {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-color);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--btn-hover-bg);
+    }
+
+    &.active {
+      background: var(--accent-color);
+      color: #fff;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+// ======================
+// Main Content Wrapper (UPDATED)
+// ======================
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 6rem 3rem 3rem;
+  display: block;
+  box-sizing: border-box;
+}
+
+// ======================
+// Main Section (UPDATED)
+// ======================
+.main-section {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0 2rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  input[type="text"] {
+    width: 300px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+  }
+}
+
+// ======================
+// Animal Cards (UPDATED)
+// ======================
+.animal-section {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 2rem;
+  padding: 1rem 2rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 1rem;
+  width: 250px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: var(--backdrop-blur);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  h3 {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+}
